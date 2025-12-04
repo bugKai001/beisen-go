@@ -13,14 +13,14 @@ import (
 func Test1234(t *testing.T) {
 
 	redis := cache.NewRedis(context.Background(), &cache.RedisOpts{
-		Host:     "39.98.126.188:6379",
+		Host:     "",
 		Database: 11,
-		Password: "nwKx2exo",
+		Password: "",
 	})
 
 	sen := beisen.NewBeiSen(&config.Config{
-		AppSecret: "MvQg0J4QXzzEyX2zkS3BhG0cvyZpn651EHiS5m5LvJrcoaPi99Anv717mokAjDcS",
-		AppKey:    "7CX0KmkTpTLlWuPemXmdQ1l8KZafbKAY",
+		AppSecret: "",
+		AppKey:    "",
 		GrantType: "client_credentials",
 		Cache:     redis,
 	})
