@@ -120,7 +120,7 @@ func GetTokenFromServerContext(ctx context.Context, url string, data []byte) (re
 	if err != nil {
 		return
 	}
-	if resAccessToken.Code != 0 {
+	if resAccessToken.Code != "200" {
 		err = fmt.Errorf("get access_token error : errcode=%v , errormsg=%v", resAccessToken.Code, resAccessToken.Message)
 		return
 	}

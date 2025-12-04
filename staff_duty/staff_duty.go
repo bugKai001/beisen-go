@@ -23,20 +23,20 @@ func NewStaffDuty(ctx *context.Context) *StaffDuty {
 }
 
 type StaffQueryRequest struct {
-	EmpStatus           []int          `json:"empStatus"`                  // 员工状态列表
-	EmployType          []int          `json:"employType"`                 // 雇佣类型列表
-	ServiceType         []int          `json:"serviceType"`                // 服务类型列表
-	ApprovalStatuses    []int          `json:"approvalStatuses,omitempty"` // 审批状态列表
-	TimeWindowQueryType int            `json:"timeWindowQueryType"`        // 时间窗查询类型
-	StartTime           string         `json:"startTime"`                  // 时间范围开始时间
-	StopTime            string         `json:"stopTime"`                   // 时间范围结束时间
-	Capacity            int            `json:"capacity"`                   // 每批次数目
-	Columns             []string       `json:"columns"`                    // 查询列
-	ExtQueries          []ExtQuery     `json:"extQueries"`                 // 自定义字段查询条件
-	IsWithDeleted       bool           `json:"isWithDeleted"`              // 是否包含已删除数据
-	EnableTranslate     bool           `json:"enableTranslate"`            // 开启数据源自动翻译功能
-	Sort                map[string]int `json:"sort"`                       // 排序规则
-	ScrollId            string         `json:"scrollId"`                   // 本批次的ScrollId
+	EmpStatus           []int          `json:"empStatus,omitempty"`           // 员工状态列表
+	EmployType          []int          `json:"employType,omitempty"`          // 雇佣类型列表
+	ServiceType         []int          `json:"serviceType,omitempty"`         // 服务类型列表
+	ApprovalStatuses    []int          `json:"approvalStatuses,omitempty"`    // 审批状态列表
+	TimeWindowQueryType int            `json:"timeWindowQueryType,omitempty"` // 时间窗查询类型
+	StartTime           string         `json:"startTime,omitempty"`           // 时间范围开始时间
+	StopTime            string         `json:"stopTime,omitempty"`            // 时间范围结束时间
+	Capacity            int            `json:"capacity,omitempty"`            // 每批次数目
+	Columns             []string       `json:"columns,omitempty"`             // 查询列
+	ExtQueries          []ExtQuery     `json:"extQueries,omitempty"`          // 自定义字段查询条件
+	IsWithDeleted       bool           `json:"isWithDeleted,omitempty"`       // 是否包含已删除数据
+	EnableTranslate     bool           `json:"enableTranslate,omitempty"`     // 开启数据源自动翻译功能
+	Sort                map[string]int `json:"sort,omitempty"`                // 排序规则
+	ScrollId            string         `json:"scrollId,omitempty"`            // 本批次的ScrollId
 }
 
 type ExtQuery struct {

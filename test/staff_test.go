@@ -4,22 +4,23 @@ import (
 	"context"
 	"testing"
 
-	aa "github.com/bugKai001/beison-go"
+	beisen "github.com/bugKai001/beison-go"
 	"github.com/bugKai001/beison-go/cache"
 	"github.com/bugKai001/beison-go/config"
 	"github.com/bugKai001/beison-go/staff_duty"
 )
 
-func TestName222(t *testing.T) {
+func Test1234(t *testing.T) {
 
 	redis := cache.NewRedis(context.Background(), &cache.RedisOpts{
-		Host:     "6379",
+		Host:     "39.98.126.188:6379",
 		Database: 11,
-		Password: "",
+		Password: "nwKx2exo",
 	})
-	sen := aa.NewBeiSen(&config.Config{
-		AppSecret: "",
-		AppKey:    "",
+
+	sen := beisen.NewBeiSen(&config.Config{
+		AppSecret: "MvQg0J4QXzzEyX2zkS3BhG0cvyZpn651EHiS5m5LvJrcoaPi99Anv717mokAjDcS",
+		AppKey:    "7CX0KmkTpTLlWuPemXmdQ1l8KZafbKAY",
 		GrantType: "client_credentials",
 		Cache:     redis,
 	})

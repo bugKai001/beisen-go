@@ -9,16 +9,16 @@ import (
 // CommonError 微信返回的通用错误 json
 type CommonError struct {
 	apiName string
-	Code    int64  `json:"code"`
+	Code    string `json:"code"`
 	Message string `json:"message"`
 }
 
 func (c *CommonError) Error() string {
-	return fmt.Sprintf("%s Error , errcode=%d , errmsg=%s", c.apiName, c.Code, c.Message)
+	return fmt.Sprintf("%s Error , errcode=%s , errmsg=%s", c.apiName, c.Code, c.Message)
 }
 
 // NewCommonError 新建 CommonError 错误，对于无 errcode 和 errmsg 的返回也可以返回该通用错误
-func NewCommonError(apiName string, code int64, msg string) *CommonError {
+func NewCommonError(apiName string, code string, msg string) *CommonError {
 	return &CommonError{
 		apiName: apiName,
 		Code:    code,
@@ -34,7 +34,7 @@ func DecodeWithCommonError(response []byte, apiName string) (err error) {
 		return
 	}
 	commError.apiName = apiName
-	if commError.Code != 200 {
+	if commError.Code != "200" {
 		return &commError
 	}
 	return nil
@@ -59,10 +59,10 @@ func DecodeWithError(response []byte, obj interface{}, apiName string) error {
 	if !errCode.IsValid() || !errMsg.IsValid() {
 		return fmt.Errorf("code or message is invalid")
 	}
-	if errCode.Int() != 200 {
+	if errCode.String() != "200" {
 		return &CommonError{
 			apiName: apiName,
-			Code:    errCode.Int(),
+			Code:    errCode.String(),
 			Message: errMsg.String(),
 		}
 	}
@@ -74,7 +74,7 @@ func HandleFileResponse(response []byte, apiName string) ([]byte, error) {
 	var commErr CommonError
 	if err := json.Unmarshal(response, &commErr); err == nil {
 		// 能解析成 JSON，判断是否为错误
-		if commErr.Code != 200 {
+		if commErr.Code != "200" {
 			commErr.apiName = apiName
 			return nil, &commErr
 		}
